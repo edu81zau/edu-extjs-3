@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "data": {
+    "userName": "Anna",
+    "role": "Programmer",
+    "comment": "Worked in Google"
+  }
+}

@@ -46,6 +46,8 @@ console.log(appTitle); // 'Мой сайт'
 
 // Пример 3
 
+console.log(" ----- Пример 3 ----- ");
+
 const settings = {
     theme: 'light',
     count: 1
@@ -53,14 +55,13 @@ const settings = {
 
 settings.theme = 'dark'; // Можно! Мы меняем свойство внутри объекта, а не саму переменную settings
 settings.count += 1;     // Тоже можно!
-
-console.log(" ----- Пример 3 ----- ");
 console.log(settings); // { theme: 'dark', count: 2 }
 
 // А вот полностью заменить объект целиком уже не получится:
 // settings = { theme: 'blue' }; // Ошибка TypeError: Assignment to constant variable
 
 // Пример 4
+console.log(" ----- Пример 4 ----- ");
 
 function calculateTotal() {
     var a = 5;
@@ -70,7 +71,6 @@ function calculateTotal() {
     return a + b + c;
 }
 
-console.log(" ----- Пример 4 ----- ");
 console.log(calculateTotal()); // 30
 
 // Снаружи функции ни одна из них недоступна:
@@ -82,6 +82,7 @@ console.log(calculateTotal()); // 30
 
 // С let — на каждом шаге цикла создаётся своя отдельная переменная i
 console.log(" ----- Пример 5 ----- ");
+
 for (let i = 0; i < 3; i++) {
     setTimeout(function() {
         console.log('let i =', i); // Выведет 0, затем 1, затем 2
