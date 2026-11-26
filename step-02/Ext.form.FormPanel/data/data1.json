@@ -1,8 +1,0 @@
-{
-  "success": true,
-  "data": {
-    "userName": "А",
-    "role": "Раз",
-    "comment": "Текст из data.json"
-  }
-}
