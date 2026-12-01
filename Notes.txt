@@ -106,14 +106,15 @@ new Ext.Window({ // Ext.Window
 * Ext.form.DisplayField
 * Ext.ColorPalette
 
+* Ext.form.DateField
 Этот нужно пощупать руками. Возможно, будут затруднения с форматом даты.
 https://docs.sencha.com/extjs/3.4.0/#!/api/Date
-* Ext.form.DateField
 
+* Переключатели
 С этими нужно поиграться и сделать тестовую "демо-страничку".
 Делай так, чтобы впоследствии тебе легко было подсмотреть и быстро понять как использовать.
 http://cdn.sencha.com/ext/gpl/3.4.1.1/examples/form/check-radio.html
-* Переключатели
+
  Ext.form.Checkbox
  Ext.form.CheckboxGroup
  Ext.form.Radio
