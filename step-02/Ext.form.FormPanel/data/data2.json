@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "data": {
+    "login": "qqq",
+    "password": "1234",
+    "email": "ss@gmail.com",
+    "country": "aaa",
+    "city": "sss",
+    "street": "ddd",
+    "house": "fff",
+    "apartment": "ggg"
+  }
+}

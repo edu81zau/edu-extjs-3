@@ -1,5 +1,5 @@
 Ext.onReady(function(){
-    const JSON_PATH = 'data/data.json';
+    const JSON_PATH = 'data/data1.json';
     const statusText = new Ext.Toolbar.TextItem('Ready');
 
     function formatReadableSummary(values){
@@ -40,7 +40,7 @@ Ext.onReady(function(){
 
         defaults:{
             // Запрещено запихивать в defaults xtype.
-            // Приводит к трудноулавливаемых ошибок при копировании косков кода
+            // Приводит к трудноулавливаемых ошибок при копировании кусков кода
             //xtype: 'textfield',
             anchor: '100%',
         },
