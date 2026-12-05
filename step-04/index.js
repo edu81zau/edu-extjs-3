@@ -13,7 +13,7 @@ function formatLocalISO(date) {
 Ext.onReady(function () {
     Ext.QuickTips.init();
 
-    const dateForm = new Ext.form.FormPanel({
+    const dateFormPanel = new Ext.form.FormPanel({
         frame: true,
         monitorValid: true,
         defaults: {
@@ -44,7 +44,7 @@ Ext.onReady(function () {
                 text: 'Export Date',
                 formBind: true,
                 handler: function () {
-                    const form = dateForm.getForm();
+                    const form = dateFormPanel.getForm();
                     if (!form.isValid()) {
                         return;
                     }
@@ -55,8 +55,8 @@ Ext.onReady(function () {
                     /**
                      * @type {Ext.form.DateField}
                      */
-                    //const dateField = dateForm.find('name', 'happyDate')[0];
-                    const dateField1 = dateForm.getForm().findField('happyDate');
+                    //const dateField = dateFormPanel.find('name', 'happyDate')[0];
+                    const dateField1 = dateFormPanel.getForm().findField('happyDate');
 
                     const jsDateObj = dateField1 ? dateField1.getValue() : null;
 
@@ -83,6 +83,6 @@ Ext.onReady(function () {
         title: 'DateField Demo',
         width: 440,
         autoHeight: true,
-        items: [dateForm]
+        items: [dateFormPanel]
     }).show();
 });
