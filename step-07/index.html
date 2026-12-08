@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Start layout examples by buttons</title>
+    <link rel="stylesheet" type="text/css" href="http://cdn.sencha.com/ext/gpl/3.4.1.1/resources/css/ext-all.css"/>
+    <script type="text/javascript" src="http://cdn.sencha.com/ext/gpl/3.4.1.1/adapter/ext/ext-base.js"></script>
+    <script type="text/javascript" src="http://cdn.sencha.com/ext/gpl/3.4.1.1/ext-all-debug.js"></script>
+
+    <script type="text/javascript" src="js/layout-fit-demo.js"></script>
+    <script type="text/javascript" src="js/layout-form-demo.js"></script>
+    <script type="text/javascript" src="js/layout-hbox-demo.js"></script>
+    <script type="text/javascript" src="js/layout-border-demo.js"></script>
+
+</head>
+<body>
+
+<script type="text/javascript">
+
+    Ext.onReady(function() {
+
+        // fit layout
+        const buttonFitConfig = {
+            text: '1. fit',
+            handler: function() {
+                layoutFitDemo();
+            }
+        };
+
+        //layout border
+        const buttonBorderConfig = {
+            text: '2. border',
+            handler: function() {
+                layoutBorderDemo();
+            }
+        };
+
+        // layout form
+        const buttonFormConfig = {
+            text: '3. form',
+            handler: function() {
+                layoutFormDemo();
+            }
+        };
+
+        //layout hbox
+        const buttonHBoxConfig = {
+            text: '4. hbox',
+            handler: function() {
+                layoutHBoxDemo();
+            }
+        };
+
+        const panelConfig = {
+            title: 'Demo layouts in ExtJS 3.4',
+            width: 700,
+            border: false,
+            frame: true,
+            renderTo: Ext.getBody(),
+            html: 'Click the button below to open the necessary window.',
+            buttonAlign: 'left',
+            buttons: [
+                buttonFitConfig,
+                buttonBorderConfig,
+                buttonFormConfig,
+                buttonHBoxConfig,
+            ]
+        };
+
+        new Ext.Panel(panelConfig);
+    });
+</script>
+
+<!-- <script src = "index.js"></script> -->
+</body>
+</html>
