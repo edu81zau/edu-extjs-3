@@ -8,9 +8,13 @@
     <script type="text/javascript" src="http://cdn.sencha.com/ext/gpl/3.4.1.1/ext-all-debug.js"></script>
 
     <script type="text/javascript" src="js/layout-fit-demo.js"></script>
+    <script type="text/javascript" src="js/layout-border-demo.js"></script>
     <script type="text/javascript" src="js/layout-form-demo.js"></script>
     <script type="text/javascript" src="js/layout-hbox-demo.js"></script>
-    <script type="text/javascript" src="js/layout-border-demo.js"></script>
+    <script type="text/javascript" src="js/layout-vbox-demo.js"></script>
+    <script type="text/javascript" src="js/layout-accordion-demo.js"></script>
+    <script type="text/javascript" src="js/layout-absolute-demo.js"></script>
+    <script type="text/javascript" src="js/layout-column-demo.js"></script>
 
 </head>
 <body>
@@ -19,7 +23,7 @@
 
     Ext.onReady(function() {
 
-        // fit layout
+        //layout fit
         const buttonFitConfig = {
             text: '1. fit',
             handler: function() {
@@ -51,6 +55,38 @@
             }
         };
 
+        //layout vbox
+        const buttonVBoxConfig = {
+            text: '5. vbox',
+            handler: function() {
+                layoutVBoxDemo();
+            }
+        };
+
+        //layout accordion
+        const buttonAccordionConfig = {
+            text: '6. accordion',
+            handler: function() {
+                layoutAccordionDemo();
+            }
+        };
+
+        //layout absolute
+        const buttonAbsoluteConfig = {
+            text: '7. absolute',
+            handler: function() {
+                layoutAbsoluteDemo();
+            }
+        };
+
+        //layout column
+        const buttonColumnConfig = {
+            text: '8. column',
+            handler: function() {
+                layoutColumnDemo();
+            }
+        };
+
         const panelConfig = {
             title: 'Demo layouts in ExtJS 3.4',
             width: 700,
@@ -64,6 +100,10 @@
                 buttonBorderConfig,
                 buttonFormConfig,
                 buttonHBoxConfig,
+                buttonVBoxConfig,
+                buttonAccordionConfig,
+                buttonAbsoluteConfig,
+                buttonColumnConfig,
             ]
         };
 
