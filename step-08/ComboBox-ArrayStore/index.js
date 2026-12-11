@@ -1,3 +1,11 @@
+// Добавить панель и перенести на нее employeeComboBox.
+// Добавить текстовое поле "find-demo" и справа от него разместить кнопки [find] [findBy] [findExact]
+// При нажатии на каждую из кнопок выполнить поиск record из store в поле "Исполнитель"
+// Цель: научиться пользоваться поисковыми методами; попытаться воспроизвести баг,
+// когда строка "10" частично совпадает с id '101' и '102'
+// В строке 93 указано, что вставлять
+
+
 Ext.onReady(function(){
 
     const departmentsArrayStoreConfig = {
@@ -9,10 +17,8 @@ Ext.onReady(function(){
         ],
     };
 
-    const departmentsArrayStore = new Ext.data.ArrayStore(departmentsArrayStoreConfig);
-
     const employeesArrayStoreConfig = {
-        fields: ['id','fullName','deptCode'],
+        fields: ['id','fullName','codeDept'],
         data: [
             ['101','Ivan Ivanovich (first boss)','MGMT'],
             ['102','Peter Heleven (second boss)','MGMT'],
@@ -23,25 +29,10 @@ Ext.onReady(function(){
         ],
     };
 
-    const employeeArrayStore = new Ext.data.ArrayStore(employeesArrayStoreConfig);
 
-    const employeeComboBox = new Ext.form.ComboBox({
-        fieldLabel: 'Исполнитель',
-        name: 'employee',
-        hiddenName: 'employeeId',
-        store: employeeArrayStore,
-        displayField: 'fullName',
-        valueField: 'id',
-        mode: 'local',
-        triggerAction: 'all',
-        editable: true,
-        forceSelection: true,
-        typeAhead: true,
-        allowBlank: false,
-        disabled: true,
-        emptyText: 'Сначала выберите отдел...',
-        anchor: '100%'
-    });
+
+    const departmentsArrayStore = new Ext.data.ArrayStore(departmentsArrayStoreConfig);
+    const employeeArrayStore = new Ext.data.ArrayStore(employeesArrayStoreConfig);
 
     const deptComboBox = new Ext.form.ComboBox({
         fieldLabel: 'Отдел',
@@ -60,16 +51,36 @@ Ext.onReady(function(){
             select: function ( combo, record ) {
 
                 const selectedDept = record.get('code');
-                console.log('1. Выбрали:', deptCode, 'record:', record.data);
+                console.log('1. Выбрали:', selectedDept, 'record:', record.data);
 
                 employeeComboBox.clearValue();
                 employeeComboBox.enable();
 
                 employeeArrayStore.clearFilter();
-                employeeArrayStore.filter('deptCode', selectedDept);
+                employeeArrayStore.filter('codeDept', selectedDept);
 
+                //employeeComboBox.lastQuery = '';
             }
         }
+    });
+
+    const employeeComboBox = new Ext.form.ComboBox({
+        fieldLabel: 'Исполнитель',
+        name: 'employee',
+        hiddenName: 'employeeId',
+        store: employeeArrayStore,
+        displayField: 'fullName',
+        valueField: 'id',
+        mode: 'local',
+        lastQuery : '',
+        triggerAction: 'all',
+        editable: true,
+        forceSelection: true,
+        typeAhead: true,
+        allowBlank: false,
+        disabled: true,
+        emptyText: 'Сначала выберите отдел...',
+        anchor: '100%'
     });
 
     const formPanel = new Ext.form.FormPanel({
@@ -79,6 +90,10 @@ Ext.onReady(function(){
         items:[
             deptComboBox,
             employeeComboBox,
+            /*
+            Исполнитель  : [...]V
+            find-demo    : [10 ]     [find] [findBy] [findExact]
+             */
             {
                 xtype: 'textfield',
                 fieldLabel: 'Задача',
