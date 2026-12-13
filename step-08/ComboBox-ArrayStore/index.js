@@ -1,35 +1,25 @@
-// Добавить панель и перенести на нее employeeComboBox.
-// Добавить текстовое поле "find-demo" и справа от него разместить кнопки [find] [findBy] [findExact]
-// При нажатии на каждую из кнопок выполнить поиск record из store в поле "Исполнитель"
-// Цель: научиться пользоваться поисковыми методами; попытаться воспроизвести баг,
-// когда строка "10" частично совпадает с id '101' и '102'
-// В строке 93 указано, что вставлять
-
-
-Ext.onReady(function(){
+Ext.onReady(function () {
 
     const departmentsArrayStoreConfig = {
-        fields: ['code','name'],
+        fields: ['code', 'name'],
         data: [
-            ['MGMT','Management'],
-            ['DEV','Development'],
-            ['SUP','Support'],
+            ['MGMT', 'Management'],
+            ['DEV', 'Development'],
+            ['SUP', 'Support'],
         ],
     };
 
     const employeesArrayStoreConfig = {
-        fields: ['id','fullName','codeDept'],
+        fields: ['id', 'fullName', 'codeDept'],
         data: [
-            ['101','Ivan Ivanovich (first boss)','MGMT'],
-            ['102','Peter Heleven (second boss)','MGMT'],
-            ['201','Esa Gorshkov (backend-developer)','DEV'],
-            ['202','Eva Sidorova (frontend-developer)','DEV'],
-            ['301','Elena Kovalenko (manager support)','SUP'],
-            ['302','Natalia Sokolova (manager support)','SUP'],
+            ['101', 'Ivan Ivanovich (first boss)', 'MGMT'],
+            ['102', 'Peter Heleven (second boss)', 'MGMT'],
+            ['201', 'Esa Gorshkov (backend-developer)', 'DEV'],
+            ['202', 'Eva Sidorova (frontend-developer)', 'DEV'],
+            ['301', 'Elena Kovalenko (manager support)', 'SUP'],
+            ['302', 'Natalia Sokolova (manager support)', 'SUP'],
         ],
     };
-
-
 
     const departmentsArrayStore = new Ext.data.ArrayStore(departmentsArrayStoreConfig);
     const employeeArrayStore = new Ext.data.ArrayStore(employeesArrayStoreConfig);
@@ -48,7 +38,7 @@ Ext.onReady(function(){
         emptyText: 'Выберите отдел...',
         anchor: '100%',
         listeners: {
-            select: function ( combo, record ) {
+            select: function (combo, record) {
 
                 const selectedDept = record.get('code');
                 console.log('1. Выбрали:', selectedDept, 'record:', record.data);
@@ -59,7 +49,6 @@ Ext.onReady(function(){
                 employeeArrayStore.clearFilter();
                 employeeArrayStore.filter('codeDept', selectedDept);
 
-                //employeeComboBox.lastQuery = '';
             }
         }
     });
@@ -72,7 +61,7 @@ Ext.onReady(function(){
         displayField: 'fullName',
         valueField: 'id',
         mode: 'local',
-        lastQuery : '',
+        lastQuery: '',
         triggerAction: 'all',
         editable: true,
         forceSelection: true,
@@ -83,17 +72,148 @@ Ext.onReady(function(){
         anchor: '100%'
     });
 
+    const containerFindEmployeeConfig = (() => {
+        const
+            buttonFindConfig = {
+                xtype: 'button',
+                text: 'find',
+                flex: 1,
+                handler: function (btn) {
+
+                    // При поиске полей формы используют findField формы, а не getComponent
+                    // getComponent используется при поиске контейнеров.
+                    //const hboxContainer = btn.ownerCt;
+                    //const searchField = hboxContainer.getComponent('fieldSearch');
+
+                    const searchField = formPanel.getForm().findField('fieldSearch');
+                    const searchStr = searchField.getValue().trim();
+
+                    if (searchStr === '') {
+                        Ext.Msg.alert('Проверка', 'Заполните поле поиска.', function () {
+                            searchField.focus();
+                        });
+                        return;
+                    }
+
+                    // Метод find не позволяет искать по точному соответствию id
+                    // Например, при поиске "2" находит первое вхождение "2" в id ("102")
+                    // Если нужно искать точное соответствие, то нужно использовать findExact
+                    const foundIndex = employeeArrayStore.find('id', searchStr);
+
+                    if (foundIndex == -1) {
+                        Ext.Msg.alert('Проверка', 'Сотрудника по этому id не найдено.');
+                        return;
+                    }
+
+                    Ext.Msg.alert(
+                        'Результат',
+                        'Найден индекс: <b>' + foundIndex + '</b>'
+                    );
+                }
+            },
+            buttonFindByConfig = {
+                xtype: 'button',
+                text: 'findBy',
+                flex: 1,
+                handler: function (btn) {
+
+                    const searchField = formPanel.getForm().findField('fieldSearch');
+                    const searchStr = searchField.getValue().trim();
+
+                    if (searchStr === '') {
+                        Ext.Msg.alert('Проверка', 'Заполните поле поиска.', function () {
+                            searchField.focus();
+                        });
+                        return;
+                    }
+
+                    const recordIndex = employeeArrayStore.findBy(function (record) {
+                        console.log("-- findBy", record);
+                        const searchId = record.get('id').toLowerCase();
+
+                        // Поиск по частичному совпадению
+                        return searchId.indexOf(searchStr.toLowerCase()) !== -1;
+                    });
+
+                    if (recordIndex == -1) {
+                        Ext.Msg.alert('Проверка', 'Сотрудника по этому id не найдено.');
+                        return;
+                    }
+
+                    Ext.Msg.alert(
+                        'Результат',
+                        'Найден индекс: <b>' + recordIndex + '</b>'
+                    );
+
+                }
+            },
+            buttonFindExactConfig = {
+                xtype: 'button',
+                text: 'findExact',
+                flex: 1,
+                handler: function (btn) {
+
+                    const searchField = formPanel.getForm().findField('fieldSearch');
+                    const searchStr = searchField.getValue().trim();
+
+                    if (searchStr === '') {
+                        Ext.Msg.alert('Проверка', 'Заполните поле поиска.', function () {
+                            searchField.focus();
+                        });
+                        return;
+                    }
+
+                    const foundIndex = employeeArrayStore.findExact('id', searchStr);
+                    if (foundIndex == -1) {
+                        Ext.Msg.alert('Проверка', 'Сотрудника по этому id не найдено.');
+                        return;
+                    }
+
+                    Ext.Msg.alert(
+                        'Результат',
+                        'Найден индекс: <b>' + foundIndex + '</b>'
+                    );
+                }
+            },
+            res = {
+                xtype: 'panel',
+                layout: 'form',
+                items: [
+                    employeeComboBox,
+                    {
+                        xtype: 'container',
+                        fieldLabel: 'Поиск',
+                        layout: 'hbox',
+                        anchor: '100%',
+                        layoutConfig: {
+                            align: 'middle'
+                        },
+                        items: [
+                            {
+                                xtype: 'textfield',
+                                itemId: 'fieldSearch',
+                                name: 'fieldSearch',
+                                emptyText: 'Введите id сотрудника для поиска',
+                                width: 200
+                            },
+                            buttonFindConfig,
+                            buttonFindByConfig,
+                            buttonFindExactConfig,
+                        ]
+                    },
+                ],
+            }
+        ;
+        return res;
+    })();
+
     const formPanel = new Ext.form.FormPanel({
         labelWidth: 100,
         border: false,
         frame: true,
-        items:[
+        items: [
             deptComboBox,
-            employeeComboBox,
-            /*
-            Исполнитель  : [...]V
-            find-demo    : [10 ]     [find] [findBy] [findExact]
-             */
+            containerFindEmployeeConfig,
             {
                 xtype: 'textfield',
                 fieldLabel: 'Задача',
@@ -136,7 +256,7 @@ Ext.onReady(function(){
 
     const win = new Ext.Window({
         title: 'Назначение задачи (ComboBox в действии)',
-        width: 460,
+        width: 550,
         height: 220,
         layout: 'fit',
         items: [formPanel]

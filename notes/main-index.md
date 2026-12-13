@@ -41,7 +41,8 @@ learning-projects/
 │       ├── layout-form-demo.js
 │       ├── layout-hbox-demo.js
 │       └── layout-vbox-demo.js
-│
+├── step-08     <-- Локальной справки нет: описание прямо в main-index.md
+│   ├── ComboBox-ArrayStore
 ```
 
 Это рекомендации ИИ. 
