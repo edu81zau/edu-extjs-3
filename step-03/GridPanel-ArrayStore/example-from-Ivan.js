@@ -91,7 +91,6 @@ Ext.onReady(function (){
             return;
         }
 
-        console.log('add2log.msg', msg);
 
         const fieldLog = formPanel.getForm().findField('fieldLog');
         if (!fieldLog) {
@@ -99,12 +98,16 @@ Ext.onReady(function (){
             return;
         }
 
-        const safeMsg = (msg === undefined || msg === null) ? '' : String(msg);
-        const currentText = fieldLog.getValue() || '';
-        const timestamp = Ext.util.Format.date(new Date(), 'Y-m-d H:i:s');
-        const line = '[' + timestamp + '] ' + safeMsg;
+         const safeMsg = (msg === undefined || msg === null) ? '' : String(msg);
+         const currentText = fieldLog.getValue() || '';
+        // const timestamp = Ext.util.Format.date(new Date(), 'Y-m-d H:i:s');
+        // const line = '[' + timestamp + '] ' + safeMsg;
 
-        fieldLog.setValue(currentText ? (line + '\n' + currentText) : line);
+        const newText = '[' + new Date() + '] ' + safeMsg;// + "\n" + fieldLog.getValue();
+
+        console.log('add2log.msg', newText);
+
+        fieldLog.setValue(currentText ? (newText + '\n' + currentText) : newText);
     }
 
     function showJsonMessage(title, payload) {
@@ -126,7 +129,7 @@ Ext.onReady(function (){
                 };
 
                 showJsonMessage('Выбрана запись (' + comboName + ')', payload);
-                add2log(comboName + '/select: ' + JSON.stringify(payload));
+                add2log(comboName + '/select: ');
             }
         };
     }
@@ -135,7 +138,6 @@ Ext.onReady(function (){
         frame: true,
         layout: 'form',
         autoHeight: true,
-        //height: 500,
         width: 600,
         defaults:{
             anchor: '100%'
@@ -171,11 +173,7 @@ Ext.onReady(function (){
                         store: companiesArrayStore,
                         selectOnFocus : true,
                         triggerAction : 'all',
-                        // listeners:{
-                        //     select: function(field,record) {
-                        //         add2log( record);
-                        //     }
-                        // }
+                        listeners: createComboSelectListener('combo2')
                     },
                     {
                         xtype: 'combo',
@@ -190,16 +188,61 @@ Ext.onReady(function (){
                         //в стандартном Ext.form.ComboBox в Ext JS 3.4 такого свойства нет
                         //isAllowRawValue : true, // Допускается отображение значения, которого нет в списке
                         triggerAction : 'all',
-                        // listeners:{
-                        //     select: function(field,record) {
-                        //         add2log( record);
-                        //     }
-                        // }
+                        listeners: createComboSelectListener('combo3')
                     },
                 ]
             },
+            {
+                xtype :'compositefield',
+                layout:'form',
+                defaults:{
+                    anchor:'100%'
+                },
+                items:[
+                    {
+                        xtype: 'textfield',
+                        name: 'fieldFilterText',
+                        fieldLabel:' Фильтр по "company"',
+                        flex: 1
+                    },
+                    {
+                        xtype: 'checkbox',
+                        hideLabel: true,
+                        boxLabel:'Вкл/Откл',
+                        width:60,
+                        listeners:{
+                            'check' :function (field, checked){
+                                if(checked){
+                                    companiesArrayStore.filter('company', formPanel.getForm().findField('fieldFilterText').getValue());
+                                    add2log('filter UP');
+                                } else{
+                                    companiesArrayStore.clearFilter();
+                                    add2log('filter DN');
+                                }
+                            }
+                        },
+                    }
+                ]
+            },
+            companiesGrid,
 
-            companiesGrid
+            {
+                xtype: 'fieldset',
+                title:'Вывод выбранной информации в "combo" с разными настройками',
+                layout:'form',
+                defaults: {
+                    anchor: '100%',
+                },
+                items:[
+                    {
+                        xtype : 'textarea',
+                        name : 'fieldLog',
+                        readOnly : true,
+                        height : 200,
+                        hideLabel : true
+                    }
+                ]
+            }
 
         ]
 
@@ -211,9 +254,10 @@ Ext.onReady(function (){
         layout: 'fit',
         border: false,
         frame: true,
-        //height: 500,
+        height: 500,
         autoHeight: true,
         width: 600,
+        shadow: false,
         items:[formPanel],
         buttons : [
             {
