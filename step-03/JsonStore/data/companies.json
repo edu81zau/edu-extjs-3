@@ -1,0 +1,40 @@
+{
+  "success": true,
+  "items": [
+    {
+      "company": "3m Co",
+      "price": 71.72,
+      "change": 0.02,
+      "pctChange": 0.03,
+      "lastChange": "9/1 12:00am"
+    },
+    {
+      "company": "Alcoa Inc",
+      "price": 29.01,
+      "change": 0.42,
+      "pctChange": 1.47,
+      "lastChange": "9/1 12:00am"
+    },
+    {
+      "company": "Boeing Co.",
+      "price": 75.43,
+      "change": 0.53,
+      "pctChange": 0.71,
+      "lastChange": "9/1 12:00am"
+    },
+    {
+      "company": "Hewlett-Packard Co.",
+      "price": 36.53,
+      "change": -0.03,
+      "pctChange": -0.08,
+      "lastChange": "9/1 12:00am"
+    },
+    {
+      "company": "Wal-Mart Stores, Inc.",
+      "price": 45.45,
+      "change": 0.73,
+      "pctChange": 1.63,
+      "lastChange": "9/1 12:00am"
+    }
+  ]
+}
