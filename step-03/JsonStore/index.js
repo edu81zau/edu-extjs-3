@@ -53,6 +53,9 @@ Ext.onReady(function () {
         emptyText: 'Выберите или введите компанию...',
         listeners: {
             select: function (combo, record) {
+
+                console.log('companyCombo.select',arguments);
+
                 if (!record) {
                     return;
                 }
@@ -62,6 +65,7 @@ Ext.onReady(function () {
                 companiesJsonStore.filter('company', selectedCompany);
             },
             change: function (combo, newValue) {
+                console.log('companyCombo.change',arguments);
                 if (!newValue) {
                     companiesJsonStore.clearFilter();
                 }
@@ -105,6 +109,13 @@ Ext.onReady(function () {
                     sortable: true,
                     width: 130,
                     renderer: Ext.util.Format.dateRenderer('d.m.Y H:i:s')
+                },
+                {
+                    header: 'Рост?',
+                    dataIndex: 'pctChange',
+                    renderer: function(value){
+                        return value > 0 ? 'Yes': 'No';
+                    }
                 }
             ]
         })
@@ -135,6 +146,14 @@ Ext.onReady(function () {
                     companyCombo.reset();
                     companiesJsonStore.clearFilter();
                     companiesJsonStore.reload();
+                }
+            },
+            {
+                text:'Только рост',
+                handler: function () {
+                    companiesJsonStore.filterBy(function (record){
+                        return record.get('pctChange') > 0;
+                    });
                 }
             }
         ]

@@ -122,14 +122,13 @@ Ext.onReady(function (){
     function createComboSelectListener(comboName) {
         return {
             select: function(field, record) {
+                add2log(comboName + '/select: ');
                 const payload = {
                     combo: comboName,
                     value: field.getValue(),
                     record: record ? record.data : null
                 };
-
-                showJsonMessage('Выбрана запись (' + comboName + ')', payload);
-                add2log(comboName + '/select: ');
+                //showJsonMessage('Выбрана запись (' + comboName + ')', payload);
             }
         };
     }
@@ -160,6 +159,7 @@ Ext.onReady(function (){
                         mode:'local',
                         lastQuery: '',
                         store: companiesArrayStore,
+                        triggerAction: 'all',
                         listeners: createComboSelectListener('combo1')
                     },
                     {
