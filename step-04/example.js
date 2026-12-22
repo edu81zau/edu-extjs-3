@@ -26,7 +26,6 @@ Ext.onReady(function () {
                 fieldLabel: 'Text 1',
 
                 listeners: {
-
                     render: function (textField) {
                         console.log('text1.listeners.render|simple', textField);
                         formPanel.fireEvent('text1render', textField, formPanel, true);
@@ -38,9 +37,9 @@ Ext.onReady(function () {
                 name: 'text2',
                 fieldLabel: 'Text 2',
                 listeners: {
-
-                    focus: function () {
-                        //
+                    focus: function (textField) {
+                        console.log('text2.listeners.focus|simple', textField);
+                        formPanel.fireEvent('text2focus', textField, formPanel, true);
                     },
                 },
             },
@@ -49,11 +48,13 @@ Ext.onReady(function () {
                 name: 'text3',
                 fieldLabel: 'Text 3',
                 listeners: {
-                    blur: function () {
-                        //
+                    blur: function (textField) {
+                        console.log('text3.listeners.blur|simple', textField);
+                        formPanel.fireEvent('text3blur', textField, formPanel, true);
                     },
-                    change: function () {
-                        //
+                    change: function (textField, newValue, oldValue) {
+                        console.log('text3.listeners.change|simple', textField);
+                        formPanel.fireEvent('text3change', textField, formPanel, true, newValue, oldValue);
                     }
                 },
 
@@ -106,6 +107,10 @@ Ext.onReady(function () {
     });
 
     formPanel.addEvents('text1render');
+    formPanel.addEvents('text2focus');
+    formPanel.addEvents('text3blur');
+    formPanel.addEvents('text3change');
+
 
     formPanel.on('text1render', function (tf, panel, isEnabled) {
         console.log('text1render', [this, arguments]);
@@ -114,6 +119,49 @@ Ext.onReady(function () {
         } else {
             console.log('Ups...');
         }
+    });
+
+    formPanel.on('text2focus', function (tf, panel, isEnabled) {
+        console.log('text2focus', [this, arguments]);
+        if (isEnabled) {
+            console.log('focus of text2');
+        } else {
+            console.log('Ups...');
+        }
+    });
+
+    formPanel.on('text3blur', function (tf, panel, isEnabled) {
+        console.log('text3blur', [this, arguments]);
+        if (isEnabled) {
+            console.log('blur of text3');
+        } else {
+            console.log('Ups...');
+        }
+    });
+
+    formPanel.on('text3change', function (tf, panel, isEnabled, newValue, oldValue) {
+        console.log('args:',
+            {
+                isEnabled: isEnabled,
+                newValue: newValue,
+                oldValue: oldValue,
+                eq: newValue === oldValue
+            }
+        );
+
+        if (!isEnabled) {
+            console.log('Ups...');
+            return;
+        }
+
+        if (newValue === '') {
+            console.log('newValue empty');
+        } else if (newValue === oldValue) {
+            console.log('newValue === oldValue');
+        } else {
+            console.log('newValue changed:', newValue);
+        }
+
     });
 
 
