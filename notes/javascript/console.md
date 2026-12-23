@@ -20,3 +20,15 @@ console.log(Ext.util.Format.dateRenderer);
 
 Браузер выведет тело функции прямо в консоль, и можно кликнуть по нему, чтобы открыть файл с исходным 
 кодом ExtJS (если подключена debug-версия, как у нас в index.html — ext-all-debug.js).
+
+Пример использования
+
+    formPanel.on('text3change', function (tf, panel, isEnabled, newValue, oldValue) {
+        console.log('args:',
+            {
+                isEnabled: isEnabled,
+                newValue: newValue,
+                oldValue: oldValue,
+                eq: newValue === oldValue
+            }
+        );

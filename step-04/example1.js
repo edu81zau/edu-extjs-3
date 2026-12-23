@@ -166,7 +166,7 @@ Ext.onReady(function () {
 
 
     new Ext.Window({
-        title: 'Testing own events',
+        title: 'Practical task 1',
         width: 650,
         autoHeight: true,
         modal: true,

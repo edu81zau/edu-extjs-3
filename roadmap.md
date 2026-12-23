@@ -258,7 +258,7 @@ https://docs.sencha.com/extjs/3.4.0/#!/api/Ext.form.DateField-method-setValue
 
 **Цель урока:**
 
-@TODO: подготовить материалы
+Пропустить
 
 --------------------------------------------------------------------------------
 
@@ -273,7 +273,6 @@ https://docs.sencha.com/extjs/3.4.0/#!/api/Ext.form.DateField-method-setValue
 
 **Основные методы**
 
-- Ext.define
 - Ext.extend
 - Ext.override
 - Ext.reg
