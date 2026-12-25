@@ -1,5 +1,3 @@
-//TODO: изучить динамический this
-
 const
     Animal = {
         className: 'class-Animal',
