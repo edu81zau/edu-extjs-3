@@ -302,8 +302,8 @@ https://docs.sencha.com/extjs/3.4.0/#!/api/Ext.form.DateField-method-setValue
 **Практическая задача 1**
 
 1. Постановка.
-   Создать компонент App.Components.TextFieldUpperCase с xtype 'textfielduppercase'.
-   При вводе символов в это поле, они должны переводиться в верхний регистр.
+   Создать компонент App.Components.TextFieldUpperCase с xtype 'textfielduppercase' 
+   from TextField. При вводе символов в это поле, они должны переводиться в верхний регистр.
 
 2. Тестовое окно
    На тестовой форме разместить два поля типа 'textfielduppercase' и одно поле

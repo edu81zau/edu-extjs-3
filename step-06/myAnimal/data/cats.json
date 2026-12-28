@@ -1,0 +1,95 @@
+{
+  "success": true,
+  "items": [
+    {
+      "breed": "Мейн-кун",
+      "origin": "США",
+      "coat": "Длинная",
+      "min_weight_kg": "5",
+      "max_weight_kg": "10",
+      "min_lifespan_years": "12",
+      "max_lifespan_years": "15"
+    },
+    {
+      "breed": "Британская короткошёрстная",
+      "origin": "Великобритания",
+      "coat": "Короткая, густая",
+      "min_weight_kg": "4",
+      "max_weight_kg": "8",
+      "min_lifespan_years": "12",
+      "max_lifespan_years": "17"
+    },
+    {
+      "breed": "Сиамская",
+      "origin": "Таиланд",
+      "coat": "Короткая",
+      "min_weight_kg": "3",
+      "max_weight_kg": "5",
+      "min_lifespan_years": "15",
+      "max_lifespan_years": "20"
+    },
+    {
+      "breed": "Бенгальская",
+      "origin": "США",
+      "coat": "Короткая, гладкая",
+      "min_weight_kg": "4",
+      "max_weight_kg": "7",
+      "min_lifespan_years": "12",
+      "max_lifespan_years": "16"
+    },
+    {
+      "breed": "Шотландская вислоухая",
+      "origin": "Шотландия",
+      "coat": "Короткая или полудлинная",
+      "min_weight_kg": "3",
+      "max_weight_kg": "6",
+      "min_lifespan_years": "11",
+      "max_lifespan_years": "14"
+    },
+    {
+      "breed": "Персидская",
+      "origin": "Иран",
+      "coat": "Очень длинная, густая",
+      "min_weight_kg": "3.5",
+      "max_weight_kg": "7",
+      "min_lifespan_years": "12",
+      "max_lifespan_years": "17"
+    },
+    {
+      "breed": "Рэгдолл",
+      "origin": "США",
+      "coat": "Полудлинная, шелковистая",
+      "min_weight_kg": "4.5",
+      "max_weight_kg": "9",
+      "min_lifespan_years": "12",
+      "max_lifespan_years": "17"
+    },
+    {
+      "breed": "Сфинкс",
+      "origin": "Канада",
+      "coat": "Бесшёрстная",
+      "min_weight_kg": "3.5",
+      "max_weight_kg": "5.5",
+      "min_lifespan_years": "8",
+      "max_lifespan_years": "14"
+    },
+    {
+      "breed": "Абиссинская",
+      "origin": "Эфиопия",
+      "coat": "Короткая",
+      "min_weight_kg": "3",
+      "max_weight_kg": "5",
+      "min_lifespan_years": "12",
+      "max_lifespan_years": "15"
+    },
+    {
+      "breed": "Русская голубая",
+      "origin": "Россия",
+      "coat": "Короткая, плюшевая",
+      "min_weight_kg": "3",
+      "max_weight_kg": "5.5",
+      "min_lifespan_years": "15",
+      "max_lifespan_years": "20"
+    }
+  ]
+}
