@@ -35,10 +35,19 @@ Ext.onReady(function(){
                         xtype: 'button',
                         text: 'button1',
                         handler: function (){
-                            const myTextField3 = formPanel.getForm().findField('myTextField3').getValue();
-                            console.log('formPanel.compositefield.button1|handler',myTextField3);
-                            if(myTextField3 !==''){
-                                formPanel.getForm().findField('myTextField1').setValue(myTextField3);
+                            const myTextField3Value = formPanel.getForm().findField('myTextField3').getValue();
+                            const myValue = Ext.util.Format.trim(myTextField3Value);
+                            //console.log('formPanel.compositefield.button1|handler',myValue);
+                            if(myValue.length > 0){
+                                formPanel.getForm().findField('myTextField1').setValue(myValue);
+                            }  else {
+                                Ext.Msg.alert('Внимание', 'Пожалуйста, заполните поле!', function(){
+                                    const myTextField3 = formPanel.getForm().findField('myTextField3');
+                                    if (myTextField3){
+                                        console.log('ssss',[this, myTextField3]);
+                                        myTextField3.focus(false, 100);
+                                    }
+                                });
                             }
                         }
                     }

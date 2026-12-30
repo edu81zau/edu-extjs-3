@@ -45,6 +45,11 @@ Ext.ns('App.Components');
                 }
             }
         },
+        setValue: function(value) {
+            let upperValue = value ? value.toUpperCase() : value;
+
+            return App.Components.TextFieldUpperCase.superclass.setValue.call(this, upperValue);
+        },
     }
 );
 
