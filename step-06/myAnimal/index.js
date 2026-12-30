@@ -1,5 +1,4 @@
 Ext.onReady(function (){
-    //let myCat = null;
 
     Ext.QuickTips.init();
 
@@ -52,10 +51,8 @@ Ext.onReady(function (){
     const catsGrid = new Ext.grid.GridPanel({
         store: catsJsonStore,
         height: 200,
-        //autoHeight: true,
         viewConfig: {
             forceFit: true,
-            //autoScroll: true
         },
         cm: new Ext.grid.ColumnModel({
             columns:[
@@ -107,11 +104,9 @@ Ext.onReady(function (){
         })
     });
 
-
     const formPanel = new Ext.form.FormPanel({
         frame: true,
         layout: 'form',
-        //autoHeight: true,
         defaults:{
             anchor:'100%'
         },
@@ -126,7 +121,6 @@ Ext.onReady(function (){
         buttons:[
             {
                 xtype: 'catbutton',
-                //width: 200,
                 disabled:true,
                 listeners: {
                     /**
@@ -134,7 +128,7 @@ Ext.onReady(function (){
                      * @param {MyCatButton} button
                      */
                     beforerender: function(button){
-                        console.log('catButton.beforerender',[this,arguments]);
+                        console.log('catbutton.beforerender',[this,arguments]);
 
                         const sm = catsGrid.getSelectionModel();
                         sm.on('selectionchange',
@@ -143,19 +137,15 @@ Ext.onReady(function (){
                              * @param {Ext.grid.RowSelectionModel}selectModel
                              */
                             function (selectModel){
-                            console.log('catButton.beforerender/selectionchange',[this,arguments]);
+                            console.log('catbutton.beforerender/selectionchange',[this,arguments]);
                             if (selectModel.hasSelection()){
-                                //myCat = new Cat(record.get('breed'),record.get('min_weight_kg'),record.get('max_weight_kg'));
                                 button.enable();
                             }else{
                                 button.disable();
                             }
                         });
-
-
                     },
-                    'catcall':function (){
-                        //Ext.Msg.alert('Кошачьи новости', myCat.name + myCat.meow()+'</br>'+myCat.breathe());
+                    'catcall': function (){
 
                         const sm = catsGrid.getSelectionModel();
                         const record = sm.getSelected();
@@ -166,18 +156,16 @@ Ext.onReady(function (){
                                record.get('min_weight_kg'),
                                record.get('max_weight_kg'),
                            );
-                            Ext.Msg.alert('Кошачьи новости', myCat.name + myCat.meow()+'</br>'+myCat.breathe());
+                            // Ext.Msg.alert('Кошачьи новости', myCat.name + myCat.meow()+'</br>'+myCat.breathe());
+                            // console.log('catbutton.catcall',[this, myCat.getAverageWeight()]);
+
+                            const myfield =  formPanel.getForm().findField('averWeightCat');
+                            if (myfield){
+                                myfield.setValue(myCat.getAverageWeight());
+                            }
                         } else {
                             Ext.Msg.alert('Внимание', 'Пожалуйста, выберите строку в таблице!');
                         }
-
-                        // sm.on('rowselect', function (selectModel, rowIndex, record){
-                        //     console.log('Результат выбора',[this,record.get('min_weight_kg')]);
-                        //     if (record.length >= 6){
-                        //         myCat = new Cat(record.get('breed'),record.get('min_weight_kg'),record.get('max_weight_kg'));
-                        //     }
-                        // });
-
                     }
                 }
             },
@@ -196,7 +184,6 @@ Ext.onReady(function (){
         width: 800,
         height: 400,
         layout: 'fit',
-        //autoHeight:true,
         frame: true,
         items: [
             formPanel

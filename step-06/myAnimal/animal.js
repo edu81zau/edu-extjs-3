@@ -16,7 +16,7 @@ const Cat = Ext.extend(Animal,{
     },
 
     getAverageWeight: function (){
-        return (this.minWeight + this.maxWeight)/2;
+        return (+this.minWeight + +this.maxWeight)/2;
     },
 
     meow: function (){
