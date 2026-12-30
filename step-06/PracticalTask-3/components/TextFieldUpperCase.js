@@ -18,14 +18,9 @@ Ext.ns('App.Components');
         },
 
         myNativeInput: function (){
-            const myElement = this.getEl();
-
-            if(!myElement || !myElement.dom){
-                return;
+            if (this.el && this.el.dom) {
+                this.el.on('input', this.myUpperCase, this);
             }
-
-            myElement.on('input', this.myUpperCase, this);
-
         },
 
         myUpperCase: function () {
