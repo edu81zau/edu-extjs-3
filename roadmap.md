@@ -341,6 +341,8 @@ grid.getSelectionModel().on('selectionchange', function (selectionModel) {
    Набор информации следующий: Фамилия, Имя, Отчество, Дата рождения, Пол.
    Данные для установки значения поля. Допустим, поле называется "userinfofield1"
    ```js
+   //Фрагмент кода для  on render в "Тестовое окно с формой"
+   
    //1. Получаем данные для передачи в поле "userinfofield1"
    var jsonString = JSON.stringify({
        name1 : 'Иванов', // Фамилия
@@ -360,6 +362,11 @@ grid.getSelectionModel().on('selectionchange', function (selectionModel) {
    // Внимание! На выходе метода getValue получаем строку формата JSON.
    var jsonString = userinfofield1.getValue();
    ```
+
+Поле userinfofield1 изначально получает предустановленные данные из jsonString. 
+Т.е. при первом запуске "Тестовое окно с формой" в поле userinfofield1 сразу же отображается jsonString
+При первом запуске "Тестовое окно с формой" поле userinfofield2 (см. пункт "2. Тестовое окно.") отображается 
+пустой и потом уже оперирует данными, которые пользователь ввел в форму "Информация о пользователе"
 
 2. Тестовое окно.
 
@@ -407,9 +414,11 @@ grid.getSelectionModel().on('selectionchange', function (selectionModel) {
 
 2.3. Кнопки окна "Тестовое окно с формой"
 2.3.1. "buttonReset" - очистить все поля формы.
-formPanel.getForm().reset()
+`formPanel.getForm().reset()`
+При нажатии на кнопку поля должный очистится за один проход. 
+При нажатии на "[+]" старые не должны показываться.   
 2.3.2. "buttonSubmit" - получить значение полей формы
-formPanel.getForm().getValues()
+`formPanel.getForm().getValues()` и вывести в `console.log();`
 2.3.2. "buttonClose" - закрыть окно "Тестовое окно с формой"
 
 --------------------------------------------------------------------------------
