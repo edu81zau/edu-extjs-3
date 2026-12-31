@@ -27,17 +27,17 @@ https://github.com/KostiantynRosokhatyj
 
 **Тема: Источники информации, базовая структура HTML**
 
-**Цель урока:** 
+**Цель урока:**
 
-- изучить документацию 
+- изучить документацию
 - добиться чтобы пример "Базовая структура HTML" заработал
 
 **Источники информации**
 
 * Документация по Ext3
-https://docs.sencha.com/extjs/3.4.0/
+  https://docs.sencha.com/extjs/3.4.0/
 * Оригинальные примеры для Ext3
-http://cdn.sencha.com/ext/gpl/3.4.1.1/examples
+  http://cdn.sencha.com/ext/gpl/3.4.1.1/examples
 
 **Базовая структура HTML**
 
@@ -88,7 +88,7 @@ http://cdn.sencha.com/ext/gpl/3.4.1.1/examples
 
 **Цель урока:**
 
-- Ext.Window 
+- Ext.Window
 - Ext.Panel
 - Ext.form.FormPanel
 - Ext.form.Label
@@ -109,7 +109,7 @@ http://cdn.sencha.com/ext/gpl/3.4.1.1/examples
 
 **Источники информации**
 
-https://docs.sencha.com/extjs/3.4.0/#!/api/Date 
+https://docs.sencha.com/extjs/3.4.0/#!/api/Date
 
 http://cdn.sencha.com/ext/gpl/3.4.1.1/examples/form/check-radio.html
 
@@ -158,7 +158,7 @@ http://cdn.sencha.com/ext/gpl/3.4.1.1/examples/#sample-9
 - Ext.form.ComboBox + Ext.data.ArrayStore
 - Ext.grid.GridPanel + Ext.data.ArrayStore
 - Ext.data.JsonStore
-  
+
 --------------------------------------------------------------------------------
 
 ### Шаг 4 [step-04](step-04)
@@ -203,53 +203,54 @@ https://docs.sencha.com/extjs/3.4.0/#!/api/Ext.form.DateField-method-setValue
 
 **Практика. События на полях формы.**
 
-   Нужно сделать форму с тремя текстовыми полями.
-   На поля навесить события, по срабатыванию которых выводить в консоль информацию о событии.
+Нужно сделать форму с тремя текстовыми полями.
+На поля навесить события, по срабатыванию которых выводить в консоль информацию о событии.
 
 **Практика. События в GridPanel и JsonStore.**
 
-   Нужно сделать окно с гридом и панелью Ext.form.FormPanel.
-   При смене активной записи грида извлекать данные записи раскидывать по полям формы.
+Нужно сделать окно с гридом и панелью Ext.form.FormPanel.
+При смене активной записи грида извлекать данные записи раскидывать по полям формы.
 
 ```js
 
-    grid.on({
-        scope : this,
-        render : function(grid){
-            grid.getBottomToolbar().add('->',
-                Ext.create({
-                    xtype : 'button',
-                    itemId : 'buttonShow',
-                    text : 'Перегляд',
-                    iconCls : 'show-16',
-                    style : 'marginRight : 5px',
-                    disabled : true,
-                    scope : this,
-                    handler: function () {
-                        // ...
-                    }
-                })
-            );
-        }
-    });
-        
-    grid.getStore().on({
-        scope: this,
-        beforeload: function (store) {
-            cosole.log('store/beforeload', arguments)
-            store.setBaseParam('USER_NAME', 'Вася');
-        },    
-        load: function(store, records, options) {
-            cosole.log('store/load', arguments)
-        }
-    });
-    
-    grid.getSelectionModel().on('selectionchange', function (selectionModel) {
-        cosole.log('grid/selectionmodel/selectionchange', arguments);
-        var record = selectionModel.getSelected();
-    });
+grid.on({
+    scope: this,
+    render: function (grid) {
+        grid.getBottomToolbar().add('->',
+            Ext.create({
+                xtype: 'button',
+                itemId: 'buttonShow',
+                text: 'Перегляд',
+                iconCls: 'show-16',
+                style: 'marginRight : 5px',
+                disabled: true,
+                scope: this,
+                handler: function () {
+                    // ...
+                }
+            })
+        );
+    }
+});
+
+grid.getStore().on({
+    scope: this,
+    beforeload: function (store) {
+        cosole.log('store/beforeload', arguments)
+        store.setBaseParam('USER_NAME', 'Вася');
+    },
+    load: function (store, records, options) {
+        cosole.log('store/load', arguments)
+    }
+});
+
+grid.getSelectionModel().on('selectionchange', function (selectionModel) {
+    cosole.log('grid/selectionmodel/selectionchange', arguments);
+    var record = selectionModel.getSelected();
+});
 
 ```
+
 --------------------------------------------------------------------------------
 
 ### Шаг 5 [step-05](step-05)
@@ -285,7 +286,7 @@ https://docs.sencha.com/extjs/3.4.0/#!/api/Ext.form.DateField-method-setValue
 - Ext.apply
 - Ext.applyIf
 - Ext.copyTo
-  
+
 **Общего назначения (проверка типов)**
 
 - Ext.isEmpty
@@ -302,7 +303,7 @@ https://docs.sencha.com/extjs/3.4.0/#!/api/Ext.form.DateField-method-setValue
 **Практическая задача 1**
 
 1. Постановка.
-   Создать компонент App.Components.TextFieldUpperCase с xtype 'textfielduppercase' 
+   Создать компонент App.Components.TextFieldUpperCase с xtype 'textfielduppercase'
    from TextField. При вводе символов в это поле, они должны переводиться в верхний регистр.
 
 2. Тестовое окно
@@ -339,13 +340,14 @@ https://docs.sencha.com/extjs/3.4.0/#!/api/Ext.form.DateField-method-setValue
    Поле 'userinfofield' должно хранить информацию о пользователе.
    Набор информации следующий: Фамилия, Имя, Отчество, Дата рождения, Пол.
    Данные для установки значения поля. Допустим, поле называется "userinfofield1"
+   ```js
    //1. Получаем данные для передачи в поле "userinfofield1"
    var jsonString = JSON.stringify({
-   name1 : 'Иванов', // Фамилия
-   name2 : 'Иван', // Имя
-   name3 : 'Иванович', // Отчество
-   birthday : (new Date()).format('d.m.Y'), // Дата рождения
-   sex : 'M' // Пол. M - male, F - female
+       name1 : 'Иванов', // Фамилия
+       name2 : 'Иван', // Имя
+       name3 : 'Иванович', // Отчество
+       birthday : (new Date()).format('d.m.Y'), // Дата рождения
+       sex : 'M' // Пол. M - male, F - female
    });
    console.log('jsonString', jsonString);
    // jsonString '{"name1":"Иванов","name2":"Иван","name3":"Иванович","birthday":"17.03.2020","sex":"M"}'
@@ -357,6 +359,7 @@ https://docs.sencha.com/extjs/3.4.0/#!/api/Ext.form.DateField-method-setValue
    // 3. Получение данных поля "userinfofield1".
    // Внимание! На выходе метода getValue получаем строку формата JSON.
    var jsonString = userinfofield1.getValue();
+   ```
 
 2. Тестовое окно.
 
@@ -418,6 +421,7 @@ formPanel.getForm().getValues()
 **Цель урока:**
 
 Теория:
+
 - TCP/IP
 - Ethernet
 - Зачем нужен порт.
@@ -425,6 +429,7 @@ formPanel.getForm().getValues()
 - Протокол HTTP. Методы запросов, заголовки, кукиесы.
 
 Практика
+
 - Поднять Web-сервер ( docker + apache + PHP).
 
 --------------------------------------------------------------------------------
@@ -445,7 +450,8 @@ formPanel.getForm().getValues()
 
 ### Шаг 9 [step-09](step-09)
 
-**Тема: Кроссдоменные HTTP запросы. Разработка сайта статистики COVID-19: получение данных через GitHub API, парсинг CSV в JSON, расчёт показателей и публикация на хостинге**
+**Тема: Кроссдоменные HTTP запросы. Разработка сайта статистики COVID-19: получение данных через GitHub API, парсинг CSV
+в JSON, расчёт показателей и публикация на хостинге**
 
 **Цель урока:**
 
@@ -458,20 +464,21 @@ https://github.com/CSSEGISandData/COVID-19/blob/master/csse_covid_19_data/csse_c
 https://github.com/CSSEGISandData/COVID-19/blob/master/csse_covid_19_data/csse_covid_19_daily_reports/03-19-2020.csv
 
 **Пример расчета.**
-    
+
 TODO: попросить AI формулы для расчета колонок "Летальность текущая" и "Летальность условная"
-    
+
 **Преобразование CSV в JSON.**
 
-Описание формата: 
+Описание формата:
 
 https://tools.ietf.org/html/rfc4180#page-2
 
-Готовая библиотека: 
+Готовая библиотека:
 
 https://www.csvjson.com/csv2json
 
 Можно использовать любую подходящую библиотеку.
+
 ```
 -----------------------------------------------------------------------------------------------------------------------
 : Статистика по коронавирусу                                                                                       [X]:
