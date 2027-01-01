@@ -304,7 +304,7 @@ grid.getSelectionModel().on('selectionchange', function (selectionModel) {
 
 1. Постановка.
    Создать компонент App.Components.TextFieldUpperCase с xtype 'textfielduppercase'
-   from TextField. При вводе символов в это поле, они должны переводиться в верхний регистр.
+   from TwinTriggerFieldView. При вводе символов в это поле, они должны переводиться в верхний регистр.
 
 2. Тестовое окно
    На тестовой форме разместить два поля типа 'textfielduppercase' и одно поле
